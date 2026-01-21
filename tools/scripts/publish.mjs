@@ -10,7 +10,7 @@ import chalk from 'chalk';
 
 // Executing publish script: node path/to/publish.mjs {project} {registry} {version} {tag}
 // Default "tag" to "next" so we won't publish the "latest" tag by accident.
-const [, , nameArgv, targetRegistry, versionArgv, tagArgv = 'latest'] =
+const [, , nameArgv, targetRegistry, versionArgv, otpArgv, tagArgv = 'latest'] =
   process.argv;
 
 const project = getProject(nameArgv);
@@ -29,7 +29,7 @@ console.log(`Update package.json with version ${version}`);
 // Execute "npm publish" to publish
 if (targetRegistry === 'npm') {
   console.log(`Publish to NPM`);
-  execSync(`npm publish --access public --tag ${tagArgv}`);
+  execSync(`npm publish --access public --tag ${tagArgv} --otp ${otpArgv}`);
 } else if (targetRegistry === 'verdaccio') {
   console.log(`Publish to Verdaccio`);
   // First unpublished to be sure it does not exist
